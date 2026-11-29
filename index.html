@@ -355,7 +355,7 @@
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <h2>1. Interactive Visual Cell Explorer</h2>
-            <button class="btn-secondary" onclick="speakGuiding()">🔊 Listen (ES/EN)</button>
+            <button class="btn-secondary" onclick="speakGuiding()">🔊 Listen (EN + ES)</button>
           </div>
           <div class="banner-note" style="margin-top:8px;" id="guidingText">
             <strong>Guiding Question / Pregunta guía: What is a cell? (¿Qué es una célula?)</strong><br>
@@ -393,7 +393,7 @@
           <div class="info-box">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong id="orgTitle" style="font-size:16px;">Nucleus / Núcleo</strong>
-              <button class="btn-secondary" style="padding:4px 8px; font-size:12px;" onclick="speakCurrentOrg()">🔊 Listen to Structure</button>
+              <button class="btn-secondary" style="padding:4px 8px; font-size:12px;" onclick="speakCurrentOrg()">🔊 Listen (EN + ES)</button>
             </div>
             <p id="orgDesc" style="font-size:14px; margin-top:4px;"><strong>English:</strong> Controls cell activities and holds DNA.<br><strong>Español:</strong> Controla las actividades de la célula y guarda el ADN.</p>
           </div>
@@ -402,7 +402,7 @@
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <h2>2. Low-Stress Practice Check (1 of 3)</h2>
-            <button class="btn-secondary" onclick="speakCurrentQ()">🔊 Read Question</button>
+            <button class="btn-secondary" onclick="speakCurrentQ()">🔊 Read Question (EN + ES)</button>
           </div>
           <p id="qProgress" style="font-size:13px; color:#4b5563; font-weight:bold; margin:6px 0;">Question 1 of 3 • Progress: 33%</p>
           <p id="qText" style="font-weight:bold; margin-bottom:10px;">What is a cell? (¿Qué es una célula?)</p>
@@ -627,26 +627,38 @@
     fb.textContent = "Listening in Spanish (10s ephemeral on-device buffer)... Oral response saved to Leo's portfolio!";
   }
 
-  function speakText(t, langCode) {
+  function speakBilingual(enText, esText) {
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(t);
-    u.lang = langCode || "en-US";
-    u.rate = speechRate;
-    window.speechSynthesis.speak(u);
+
+    var uEn = new SpeechSynthesisUtterance(enText);
+    uEn.lang = "en-US";
+    uEn.rate = speechRate;
+    window.speechSynthesis.speak(uEn);
+
+    if (bilingualLeo && esText) {
+      var uEs = new SpeechSynthesisUtterance(esText);
+      uEs.lang = "es-ES";
+      uEs.rate = speechRate;
+      window.speechSynthesis.speak(uEs);
+    }
   }
 
   function speakGuiding() {
-    speakText("A cell is the basic unit of life. All living things are made up of cells.", "en-US");
+    speakBilingual(
+      "A cell is the basic unit of life. All living things are made up of cells.",
+      "La célula es la unidad básica de la vida. Todos los seres vivos están formados por células."
+    );
   }
 
   function speakCurrentOrg() {
     var o = organelles[curOrg];
-    speakText(o.en + ". " + o.dEn, "en-US");
+    speakBilingual(o.en + ". " + o.dEn, o.es + ". " + o.dEs);
   }
 
   function speakCurrentQ() {
-    speakText(questions[currentQ].qEn, "en-US");
+    var q = questions[currentQ];
+    speakBilingual(q.qEn, q.qEs);
   }
 
   function toggleLang() {
