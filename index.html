@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,7 +28,6 @@
       border-radius: 14px;
       overflow: hidden;
     }
-    /* Governance Top Ribbon */
     .gov-ribbon {
       background: #1a2b49;
       color: #ffffff;
@@ -69,7 +68,6 @@
       font-weight: bold;
       cursor: pointer;
     }
-    /* Screen Navigation Tabs */
     .nav-tabs {
       background: #ffffff;
       border-bottom: 2px solid #cbd5e1;
@@ -104,7 +102,6 @@
       font-weight: bold;
       font-size: 14px;
     }
-    /* Screen Sections */
     .view-panel { display: none; padding: 18px; }
     .view-panel.active { display: block; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -124,7 +121,6 @@
       margin-bottom: 14px;
       font-size: 14px;
     }
-    /* Onboarding Controls */
     .toggle-item {
       display: flex;
       align-items: center;
@@ -158,7 +154,6 @@
       cursor: pointer;
       font-size: 14px;
     }
-    /* Screen 3 Cell Explorer */
     .cell-stage {
       display: flex;
       flex-wrap: wrap;
@@ -206,7 +201,6 @@
     .opt-btn.selected { border-color: #1a2b49; background: #e0e7ff; font-weight: bold; }
     .opt-btn.correct { border-color: #10b981; background: #d1fae5; }
     .opt-btn.incorrect { border-color: #ef4444; background: #fee2e2; }
-    /* Footer */
     .footer-bar {
       background: #e2e8f0;
       padding: 10px 16px;
@@ -217,7 +211,6 @@
       gap: 8px;
       font-size: 14px;
     }
-    /* Modals */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -252,59 +245,59 @@
     <!-- Persistent 2050 Governance & Accessibility Ribbon -->
     <div class="gov-ribbon">
       <div class="flex-row">
-        <button class="pill" id="langBtn" onclick="toggleLang()">Idioma: Español (Bilingüe)</button>
-        <button class="pill" id="fontBtn" onclick="toggleFont()">Aa Texto: Normal</button>
-        <button class="pill" id="speedBtn" onclick="cycleSpeed()">Audio: 1.0x</button>
+        <button class="pill" id="langBtn" onclick="toggleLang()">Mode: English + Bilingual Leo</button>
+        <button class="pill" id="fontBtn" onclick="toggleFont()">Aa Text Size: Normal</button>
+        <button class="pill" id="speedBtn" onclick="cycleSpeed()">Audio Speed: 1.0x</button>
       </div>
       <div class="flex-row">
-        <span class="ephemeral-pill">Memoria Efímera: <span id="ephemCount">10</span>s • Sin Grabación</span>
-        <button class="lundy-pill" onclick="openModal('lundyModal')">Ticket Lundy</button>
+        <span class="ephemeral-pill">Ephemeral Memory: <span id="ephemCount">10</span>s • Zero Recording</span>
+        <button class="lundy-pill" onclick="openModal('lundyModal')">Lundy Influence Ticket</button>
       </div>
     </div>
 
     <!-- 4-Screen Prototype Switcher -->
     <div class="nav-tabs">
       <div class="flex-row">
-        <button class="tab-btn active" id="tab1" onclick="showScreen(1)">1. Perfil Autónomo</button>
-        <button class="tab-btn" id="tab2" onclick="showScreen(2)">2. Pantalla Estudio 2050</button>
-        <button class="tab-btn" id="tab3" onclick="showScreen(3)">3. Sprint de Leo (Células)</button>
-        <button class="tab-btn" id="tab4" onclick="showScreen(4)">4. Pausa 20:00 y Portafolio</button>
+        <button class="tab-btn active" id="tab1" onclick="showScreen(1)">1. Autonomous Profile</button>
+        <button class="tab-btn" id="tab2" onclick="showScreen(2)">2. Shared Studio Display</button>
+        <button class="tab-btn" id="tab3" onclick="showScreen(3)">3. Leo's Science Sprint</button>
+        <button class="tab-btn" id="tab4" onclick="showScreen(4)">4. 20:00 Screen-Down &amp; Portfolio</button>
       </div>
-      <div class="sprint-badge">Sprint Teórico: 08:30 / 20:00</div>
+      <div class="sprint-badge">Theoretical Sprint: 08:30 / 20:00</div>
     </div>
 
     <!-- SCREEN 1: Autonomous Student Onboarding -->
     <div class="view-panel active" id="screen1">
       <div class="banner-note">
-        <strong>Pantalla 1 – Perfil Dinámico de Apoyo (Sin Etiquetas Diagnósticas):</strong> Los ajustes elegidos permanecen guardados localmente bajo el control del estudiante, mientras los sensores en vivo se borran cada 10 segundos.
+        <strong>Screen 1 – Dynamic Support Profile (Non-Diagnostic Preferences):</strong> Student-chosen interface settings remain saved locally under their control, while live camera, microphone, and BCI feeds wipe every 10 seconds.
       </div>
       <div class="flex-row" style="margin-bottom:14px;">
-        <strong>Cargar Perfil de Ejemplo:</strong>
-        <button class="btn-primary" onclick="loadPersona('leo')">Leo (15 • Español + TDAH + Dislexia)</button>
-        <button class="btn-secondary" onclick="loadPersona('personaA')">Persona A (15 • Estudiante Sorda / Señas)</button>
-        <button class="btn-secondary" onclick="loadPersona('personaC')">Persona C (16 • Navegación BCI)</button>
+        <strong>Load Student Persona Preset:</strong>
+        <button class="btn-primary" onclick="loadPersona('leo')">Leo (Age 15 • Spanish + ADHD + Dyslexia)</button>
+        <button class="btn-secondary" onclick="loadPersona('personaA')">Persona A (Age 15 • Deaf / Sign Recognition)</button>
+        <button class="btn-secondary" onclick="loadPersona('personaC')">Persona C (Age 16 • BCI Navigation)</button>
       </div>
       <div class="grid-2">
         <div class="card">
-          <h2>Apoyos de Aprendizaje (Selección Múltiple)</h2>
-          <p style="font-size:13px; color:#4b5563; margin-bottom:8px;">No hay una única forma correcta de aprender. Elige todo lo que te ayude:</p>
-          <label class="toggle-item"><input type="checkbox" id="chk-adhd" checked> Apoyo TDAH / Atención (pasos cortos y pausas)</label>
-          <label class="toggle-item"><input type="checkbox" id="chk-dyslexia" checked> Apoyo Dislexia / Lectura (audio y texto claro)</label>
-          <label class="toggle-item"><input type="checkbox" id="chk-lang" checked> Apoyo de Idioma (Español primero + vocabulario bilingüe)</label>
-          <label class="toggle-item"><input type="checkbox" id="chk-dhh"> Reconocimiento de Lengua de Señas (d/DHH)</label>
-          <label class="toggle-item"><input type="checkbox" id="chk-bci"> Navegación BCI No Invasiva (calibración local)</label>
-          <label class="toggle-item"><input type="checkbox" id="chk-sensory"> Regulación Sensorial / Baja Estimulación</label>
+          <h2>Learning Supports (Multi-Select Enabled)</h2>
+          <p style="font-size:13px; color:#4b5563; margin-bottom:8px;">There is no single right way to learn. Select all supports that help you:</p>
+          <label class="toggle-item"><input type="checkbox" id="chk-adhd" checked> ADHD / Attention Support (short micro-sprints &amp; movement cues)</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-dyslexia" checked> Dyslexia / Reading Support (read-aloud audio &amp; clear spacing)</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-lang" checked> Language Support (Spanish-first instructions + bilingual vocabulary)</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-dhh"> Native Camera Sign-Language Recognition &amp; Translation (d/DHH)</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-bci"> Non-Invasive BCI Navigation (local calibration weights saved)</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-sensory"> Sensory Regulation / Low-Stimulation Visual Mode</label>
         </div>
         <div class="card">
-          <h2>Modalidades, Materia y Reciprocidad</h2>
-          <h3>Materia del Estudio UDL</h3>
-          <div class="toggle-item" style="background:#e6f4f1; font-weight:bold;">Ciencias – Estudio de Sistemas Celulares (Grado 10)</div>
-          <h3>Meta de Reciprocidad Comunicativa (Todos los Estudiantes)</h3>
-          <label class="toggle-item"><input type="checkbox" checked> Completar micro-lecciones semanales de lengua de señas regional para compartir la responsabilidad comunicativa en el aula.</label>
-          <h3>Privacidad y Bienestar</h3>
-          <div class="toggle-item">Autochequeo Biométrico: <strong>Privado / Apagado por defecto</strong></div>
+          <h2>Studio Subject, Reciprocity &amp; Privacy</h2>
+          <h3>Active UDL Competency Studio</h3>
+          <div class="toggle-item" style="background:#e6f4f1; font-weight:bold;">Grade 10 Science – Cellular Systems Studio</div>
+          <h3>Communication Reciprocity Goal (Required for All Peers)</h3>
+          <label class="toggle-item"><input type="checkbox" checked> Complete weekly 3-minute regional sign-language micro-lessons so accessibility is a shared classroom responsibility.</label>
+          <h3>Wellness &amp; Privacy Controls</h3>
+          <div class="toggle-item">Biometric Self-Check: <strong>Private / Opt-In Only (Off by default)</strong></div>
           <div style="margin-top:12px;">
-            <button class="btn-primary" onclick="showScreen(2)">Guardar y Sincronizar con el Estudio →</button>
+            <button class="btn-primary" onclick="showScreen(2)">Save &amp; Sync with Shared Studio →</button>
           </div>
         </div>
       </div>
@@ -313,46 +306,46 @@
     <!-- SCREEN 2: Synced Shared Studio Display -->
     <div class="view-panel" id="screen2">
       <div class="banner-note">
-        <strong>Pantalla 2 – Ecosistema Sincronizado del Estudio (2050):</strong> La tableta de Leo se sincroniza en tiempo real con la pantalla compartida del aula para que nadie quede aislado.
+        <strong>Screen 2 – Synced 2050 Classroom Ecosystem:</strong> Leo’s tablet syncs in real time with the Shared Studio Display at the front of the room so every student collaborates without isolation.
       </div>
       <div class="grid-2">
         <div class="card">
-          <h2>1. Transmisión Bilingüe en Vivo (Señas y Voz)</h2>
+          <h2>1. Live Bilingual Sign &amp; Speech Stream</h2>
           <p style="font-size:14px; background:#f1f5f9; padding:10px; border-radius:8px; margin-bottom:8px;">
-            <strong>Intérprete / Reconocimiento de Señas:</strong> Activo (ASL / LSQ)<br>
-            <strong>Docente (EN):</strong> "Today we explore how cells sustain living organisms."<br>
-            <strong>Subtítulo Sincronizado (ES):</strong> "Hoy exploramos cómo las células mantienen vivos a los organismos."
+            <strong>Live Interpreter / Sign Recognition:</strong> Active (ASL / LSQ)<br>
+            <strong>Educator (EN):</strong> "Today we explore how cells sustain living organisms."<br>
+            <strong>Synced Tablet Caption (Leo – ES):</strong> "Hoy exploramos cómo las células mantienen vivos a los organismos."
           </p>
           <div class="flex-row">
-            <span style="font-size:13px; font-weight:bold;">Velocidad de lectura:</span>
+            <span style="font-size:13px; font-weight:bold;">Caption Reading Speed:</span>
             <button class="btn-secondary" onclick="setReadSpeed('0.75x')">0.75x</button>
             <button class="btn-primary" onclick="setReadSpeed('1.0x')">1.0x</button>
             <button class="btn-secondary" onclick="setReadSpeed('1.25x')">1.25x</button>
-            <span id="readSpeedLabel" style="font-size:13px; color:#1d7874; font-weight:bold;">Actual: 1.0x</span>
+            <span id="readSpeedLabel" style="font-size:13px; color:#1d7874; font-weight:bold;">Current: 1.0x</span>
           </div>
         </div>
         <div class="card">
-          <h2>2. Mapa Conceptual Espacial Colaborativo</h2>
-          <p style="font-size:14px; margin-bottom:8px;">Aportes en vivo desde las tabletas del estudio (+6 activos):</p>
+          <h2>2. Collaborative Spatial Cell Concept Map</h2>
+          <p style="font-size:14px; margin-bottom:8px;">Live contributions synced from student tablets (+6 active):</p>
           <ul style="margin-left:18px; font-size:14px;">
-            <li><strong>Leo (Tableta ES):</strong> Etiquetó <em>Núcleo</em> y <em>Mitocondrias</em> con audio.</li>
-            <li><strong>Persona A (Señas):</strong> Pregunta traducida a texto: <em>"¿Cómo produce alimento el cloroplasto?"</em></li>
-            <li><strong>Persona C (BCI):</strong> Rotó el modelo 3D de la célula vegetal.</li>
+            <li><strong>Leo (Tablet – Bilingual ES/EN):</strong> Labeled <em>Nucleus (Núcleo)</em> &amp; <em>Mitochondria</em> with audio.</li>
+            <li><strong>Persona A (Signed Question):</strong> Translated to text/speech: <em>"How do chloroplasts make food?"</em></li>
+            <li><strong>Persona C (BCI Navigation):</strong> Rotated the 3D plant cell model hands-free.</li>
           </ul>
         </div>
         <div class="card">
-          <h2>3. Seña del Estudio (Reciprocidad Compartida)</h2>
-          <p style="font-size:14px;">Todos practicamos juntos las señas clave de hoy: <strong>Célula (Cell)</strong>, <strong>Núcleo (Nucleus)</strong> y <strong>Energía (Energy)</strong> para que el aula sea accesible para todos.</p>
+          <h2>3. Shared Class Sign-Prompt ("Sign of the Studio")</h2>
+          <p style="font-size:14px;">All students and educators practice today's key science signs together: <strong>Cell (Célula)</strong>, <strong>Nucleus (Núcleo)</strong>, and <strong>Energy (Energía)</strong> to normalize multimodal communication.</p>
         </div>
         <div class="card">
-          <h2>4. Gobernanza y Control Humano</h2>
-          <p style="font-size:14px; margin-bottom:8px;">Los docentes mantienen autoridad total para pausar funciones de IA en cualquier momento.</p>
-          <button class="btn-primary" id="aiModeBtn" onclick="toggleAiMode()">Estado: Apoyo IA Activo (Clic para Modo Humano / Pausa IA)</button>
-          <p style="font-size:13px; color:#4b5563; margin-top:8px;">Carga Sensorial Colectiva: <strong>Equilibrada (Calma 48% • Equilibrada 46% • Pausa 6%)</strong></p>
+          <h2>4. Educator Governance &amp; Sensory Ribbon</h2>
+          <p style="font-size:14px; margin-bottom:8px;">Teachers retain binding override and shutoff authority over all AI and sensor modules.</p>
+          <button class="btn-primary" id="aiModeBtn" onclick="toggleAiMode()">Status: AI Support Active (Click for Human-Led Mode / AI Pause)</button>
+          <p style="font-size:13px; color:#4b5563; margin-top:8px;">Classroom Sensory Load Check-In: <strong>Balanced (Calm 48% • Balanced 46% • Reset Needed 6%)</strong></p>
         </div>
       </div>
       <div style="margin-top:14px; text-align:right;">
-        <button class="btn-primary" onclick="showScreen(3)">Ir al Sprint Individual de Leo →</button>
+        <button class="btn-primary" onclick="showScreen(3)">Open Leo's Bilingual Science Sprint →</button>
       </div>
     </div>
 
@@ -361,16 +354,18 @@
       <div class="grid-2">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2>1. Explorador Visual de la Célula</h2>
-            <button class="btn-secondary" onclick="speakText('La célula es la unidad básica de la vida. Todos los seres vivos están formados por células.')">Escuchar</button>
+            <h2>1. Interactive Visual Cell Explorer</h2>
+            <button class="btn-secondary" onclick="speakGuiding()">🔊 Listen (ES/EN)</button>
           </div>
-          <div class="banner-note" style="margin-top:8px;">
-            <strong>¿Qué es una célula?</strong> La célula es la unidad básica de la vida (<em>The basic unit of life</em>). Toca una estructura para ver y escuchar su función:
+          <div class="banner-note" style="margin-top:8px;" id="guidingText">
+            <strong>Guiding Question / Pregunta guía: What is a cell? (¿Qué es una célula?)</strong><br>
+            <strong>English:</strong> A cell is the basic unit of life. All living things are made up of cells.<br>
+            <strong>Español:</strong> La célula es la unidad básica de la vida. Todos los seres vivos están formados por células.
           </div>
 
           <div class="cell-stage">
             <div style="text-align:center;">
-              <strong style="font-size:14px;">Célula Animal (Animal)</strong><br>
+              <strong style="font-size:14px;">Animal Cell (Célula Animal)</strong><br>
               <svg width="185" height="165" viewBox="0 0 220 200">
                 <path class="organelle" data-key="membrane" d="M40,45 C75,15 155,20 185,60 C210,95 195,155 155,175 C110,195 45,180 28,140 C12,100 15,65 40,45 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="5"/>
                 <path class="organelle" data-key="cytoplasm" d="M46,51 C78,24 150,28 178,64 C200,95 186,149 150,167 C109,185 50,171 35,135 C21,99 24,69 46,51 Z" fill="#dbeafe"/>
@@ -380,7 +375,7 @@
               </svg>
             </div>
             <div style="text-align:center;">
-              <strong style="font-size:14px;">Célula Vegetal (Plant)</strong><br>
+              <strong style="font-size:14px;">Plant Cell (Célula Vegetal)</strong><br>
               <svg width="185" height="165" viewBox="0 0 220 200">
                 <rect class="organelle" data-key="cellwall" x="22" y="18" width="176" height="164" rx="22" fill="#86efac" stroke="#15803d" stroke-width="6"/>
                 <rect class="organelle" data-key="membrane" x="31" y="27" width="158" height="146" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
@@ -397,25 +392,25 @@
 
           <div class="info-box">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong id="orgTitle" style="font-size:16px;">Núcleo / Nucleus</strong>
-              <button class="btn-secondary" style="padding:4px 8px; font-size:12px;" onclick="speakCurrentOrg()">Escuchar parte</button>
+              <strong id="orgTitle" style="font-size:16px;">Nucleus / Núcleo</strong>
+              <button class="btn-secondary" style="padding:4px 8px; font-size:12px;" onclick="speakCurrentOrg()">🔊 Listen to Structure</button>
             </div>
-            <p id="orgDesc" style="font-size:14px; margin-top:4px;"><strong>Español:</strong> Controla las actividades de la célula y guarda el ADN.<br><strong>English:</strong> Controls cell activities and holds DNA.</p>
+            <p id="orgDesc" style="font-size:14px; margin-top:4px;"><strong>English:</strong> Controls cell activities and holds DNA.<br><strong>Español:</strong> Controla las actividades de la célula y guarda el ADN.</p>
           </div>
         </div>
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2>2. Comprobación Rápida (1 de 3)</h2>
-            <button class="btn-secondary" onclick="speakText(questions[currentQ].qEs)">Leer pregunta</button>
+            <h2>2. Low-Stress Practice Check (1 of 3)</h2>
+            <button class="btn-secondary" onclick="speakCurrentQ()">🔊 Read Question</button>
           </div>
-          <p id="qProgress" style="font-size:13px; color:#4b5563; font-weight:bold; margin:6px 0;">Pregunta 1 de 3 • Progreso: 33%</p>
-          <p id="qText" style="font-weight:bold; margin-bottom:10px;">¿Qué es una célula? (What is a cell?)</p>
+          <p id="qProgress" style="font-size:13px; color:#4b5563; font-weight:bold; margin:6px 0;">Question 1 of 3 • Progress: 33%</p>
+          <p id="qText" style="font-weight:bold; margin-bottom:10px;">What is a cell? (¿Qué es una célula?)</p>
           <div id="optBox"></div>
           <div class="flex-row" style="margin-top:10px;">
-            <button class="btn-primary" onclick="checkQuiz()">Comprobar respuesta</button>
-            <button class="btn-secondary" onclick="voiceSim()">Responder hablando (ES)</button>
-            <button class="btn-secondary" id="nextBtn" style="display:none;" onclick="nextQuiz()">Siguiente →</button>
+            <button class="btn-primary" onclick="checkQuiz()">Check Answer (Comprobar)</button>
+            <button class="btn-secondary" onclick="voiceSim()">🎤 Speak Answer in Spanish</button>
+            <button class="btn-secondary" id="nextBtn" style="display:none;" onclick="nextQuiz()">Next Question →</button>
           </div>
           <div id="quizFeedback" style="display:none; margin-top:10px; padding:10px; border-radius:8px; font-size:14px;"></div>
         </div>
@@ -425,33 +420,33 @@
     <!-- SCREEN 4: 20-Minute Screen-Down Transition & Portfolio -->
     <div class="view-panel" id="screen4">
       <div class="banner-note" style="background:#fef3c7; border-left-color:#f59e0b;">
-        <strong>Pantalla 4 – Límite Relacional de 20 Minutos Completado:</strong> Las pantallas entran en reposo para dar paso al trabajo práctico humano y colaborativo en el estudio.
+        <strong>Screen 4 – Mandatory 20:00 Relational Screen-Down Transition:</strong> Tablets dim theoretical modules so students shift into hands-on, human-facilitated studio inquiry.
       </div>
       <div class="grid-2">
         <div class="card">
-          <h2>Roles Prácticos en el Estudio (Sin Pantallas)</h2>
-          <p style="font-size:14px; margin-bottom:10px;">El equipo de Leo construye un modelo físico 3D de célula vegetal y animal con materiales táctiles, acompañado por el docente y el asistente educativo:</p>
+          <h2>Hands-On Studio Roles (Screens Down)</h2>
+          <p style="font-size:14px; margin-bottom:10px;">Leo and his studio peers build a physical 3D plant and animal cell model using tactile materials, supported by their teacher and EA:</p>
           <ul style="margin-left:18px; font-size:14px;">
-            <li><strong>Constructor de Estructuras:</strong> Modela la pared celular, núcleo y cloroplastos.</li>
-            <li><strong>Conector Bilingüe (Leo):</strong> Etiqueta las partes en español e inglés.</li>
-            <li><strong>Comunicador Multimodal:</strong> Presenta el modelo usando voz, texto o lengua de señas.</li>
+            <li><strong>Structure Builder:</strong> Sculpts the cell wall, nucleus, and chloroplasts.</li>
+            <li><strong>Bilingual Connector (Leo):</strong> Labels structures in both Spanish and English.</li>
+            <li><strong>Multimodal Presenter:</strong> Explains cell functions via speech, text, or sign language.</li>
           </ul>
         </div>
         <div class="card">
-          <h2>Portafolio Multimodal (Reemplaza Exámenes Escritos)</h2>
-          <p style="font-size:14px; margin-bottom:10px;">Leo demuestra su comprensión mediante vías accesibles registradas en su portafolio:</p>
-          <div class="toggle-item" style="background:#d1fae5;">✓ Identificación visual de orgánulos completada</div>
-          <div class="toggle-item" style="background:#d1fae5;">✓ Explicación oral en español de 3 estructuras grabada</div>
-          <div class="toggle-item" style="background:#d1fae5;">✓ Modelo táctil 3D presentado al grupo de estudio</div>
-          <button class="btn-primary" style="margin-top:10px;" onclick="showScreen(1)">Volver al Inicio del Flujo</button>
+          <h2>Multimodal Portfolio (Replaces Standardized Exams)</h2>
+          <p style="font-size:14px; margin-bottom:10px;">Leo’s understanding is captured in his Competency Portfolio through accessible demonstrations:</p>
+          <div class="toggle-item" style="background:#d1fae5;">✓ Interactive visual organelle identification completed</div>
+          <div class="toggle-item" style="background:#d1fae5;">✓ Oral explanation in Spanish of 3 cell structures recorded</div>
+          <div class="toggle-item" style="background:#d1fae5;">✓ Physical 3D tactile cell model demonstrated to studio group</div>
+          <button class="btn-primary" style="margin-top:10px;" onclick="showScreen(1)">Restart Full 4-Screen Demo</button>
         </div>
       </div>
     </div>
 
     <!-- Footer Bar -->
     <div class="footer-bar">
-      <button class="btn-secondary" onclick="openModal('breakModal')">Pausa de movimiento disponible (2 min)</button>
-      <span style="font-weight:bold; color:#1a2b49;">"Puedes tomarte tu tiempo. Aprender es un proceso."</span>
+      <button class="btn-secondary" onclick="openModal('breakModal')">⏸️ Movement Break Available (2 min)</button>
+      <span style="font-weight:bold; color:#1a2b49;">"Take your time. Learning is a process." (Puedes tomarte tu tiempo.)</span>
     </div>
 
   </div>
@@ -460,177 +455,40 @@
 <!-- Modals -->
 <div class="modal-bg" id="breakModal">
   <div class="modal-box">
-    <h3>Pausa de Movimiento (2 Minutos)</h3>
-    <p style="font-size:14px; margin:8px 0;">Tu temporizador está en pausa. Ponte de pie, estira los brazos y respira profundamente antes de continuar.</p>
-    <div style="text-align:right;"><button class="btn-primary" onclick="closeModal('breakModal')">Listo para continuar</button></div>
+    <h3>Movement Break (2 Minutes)</h3>
+    <p style="font-size:14px; margin:8px 0;">Your lesson timer is paused. Stand up, stretch your arms overhead for 10 seconds, and take three slow breaths before resuming.</p>
+    <div style="text-align:right;"><button class="btn-primary" onclick="closeModal('breakModal')">Resume When Ready</button></div>
   </div>
 </div>
 
 <div class="modal-bg" id="lundyModal">
   <div class="modal-box">
-    <h3>Ticket de Influencia Lundy (Voz Estudiantil)</h3>
-    <p style="font-size:14px; color:#4b5563;">Reporta traducciones poco claras o sobrecarga sensorial directamente al Comité de Ética Juvenil y Educadores.</p>
-    <select><option>Traducción poco clara</option><option>Demasiado texto / sobrecarga visual</option><option>Sugerencia de accesibilidad</option></select>
-    <textarea rows="3" placeholder="Escribe o dicta tu comentario..."></textarea>
+    <h3>Lundy Influence Ticket (Student Voice Governance)</h3>
+    <p style="font-size:14px; color:#4b5563;">Flag unclear translations, algorithmic bias, or sensory overload directly to the Youth-Educator Ethics Committee.</p>
+    <select><option>Unclear Spanish/English translation</option><option>Too much text / visual overload</option><option>Audio speed or accessibility suggestion</option></select>
+    <textarea rows="3" placeholder="Type or dictate your feedback here..."></textarea>
     <div class="flex-row" style="justify-content:flex-end;">
-      <button class="btn-secondary" onclick="closeModal('lundyModal')">Cancelar</button>
-      <button class="btn-primary" onclick="closeModal('lundyModal'); alert('Ticket Lundy enviado al Comité de Ética del Estudio.');">Enviar Ticket</button>
+      <button class="btn-secondary" onclick="closeModal('lundyModal')">Cancel</button>
+      <button class="btn-primary" onclick="closeModal('lundyModal'); alert('Lundy Influence Ticket submitted to the Youth-Educator Ethics Committee.');">Submit Ticket</button>
     </div>
   </div>
 </div>
 
 <script>
   var organelles = {
-    nucleus: { es: "Núcleo", en: "Nucleus", dEs: "Controla las actividades de la célula y guarda el ADN.", dEn: "Controls cell activities and holds DNA." },
-    membrane: { es: "Membrana celular", en: "Cell membrane", dEs: "Controla lo que entra y sale de la célula.", dEn: "Controls what enters and leaves the cell." },
-    cytoplasm: { es: "Citoplasma", en: "Cytoplasm", dEs: "Líquido que llena la célula y sostiene sus partes.", dEn: "Jelly-like fluid holding structures in place." },
-    mitochondria: { es: "Mitocondrias", en: "Mitochondria", dEs: "Produce energía para que la célula funcione.", dEn: "Produces energy for the cell to work." },
-    cellwall: { es: "Pared celular", en: "Cell wall", dEs: "Capa exterior rígida que da forma a la planta.", dEn: "Rigid outer layer giving plant cells shape." },
-    chloroplast: { es: "Cloroplasto", en: "Chloroplast", dEs: "Usa la luz solar para producir alimento.", dEn: "Uses sunlight to make food for plants." },
-    vacuole: { es: "Vacuola", en: "Vacuole", dEs: "Almacena agua y nutrientes en la célula vegetal.", dEn: "Stores water and nutrients in plant cells." }
+    nucleus: { en: "Nucleus", es: "Núcleo", dEn: "Controls cell activities and holds DNA.", dEs: "Controla las actividades de la célula y guarda el ADN." },
+    membrane: { en: "Cell membrane", es: "Membrana celular", dEn: "Controls what enters and leaves the cell.", dEs: "Controla lo que entra y sale de la célula." },
+    cytoplasm: { en: "Cytoplasm", es: "Citoplasma", dEn: "Jelly-like fluid holding cell structures in place.", dEs: "Líquido que llena la célula y sostiene sus partes." },
+    mitochondria: { en: "Mitochondria", es: "Mitocondrias", dEn: "Produces energy for the cell to work.", dEs: "Produce energía para que la célula funcione." },
+    cellwall: { en: "Cell wall", es: "Pared celular", dEn: "Rigid outer layer giving plant cells shape and support.", dEs: "Capa exterior rígida que da forma y soporte a la planta." },
+    chloroplast: { en: "Chloroplast", es: "Cloroplasto", dEn: "Uses sunlight to make food for plants.", dEs: "Usa la luz solar para producir alimento para la planta." },
+    vacuole: { en: "Vacuole", es: "Vacuola", dEn: "Stores water and nutrients in plant cells.", dEs: "Almacena agua y nutrientes en la célula vegetal." }
   };
 
   var questions = [
-    { qEs: "¿Qué es una célula?", qEn: "What is a cell?", opts: ["La unidad básica de la vida (Basic unit of life)", "Un tipo de alimento (Type of food)", "Un órgano del cuerpo (Body organ)"], ans: 0 },
-    { qEs: "¿Qué parte produce energía para la célula?", qEn: "Which part produces energy?", opts: ["Pared celular (Cell wall)", "Mitocondrias (Mitochondria)", "Vacuola (Vacuole)"], ans: 1 },
-    { qEs: "¿Qué tiene la célula vegetal que NO tiene la animal?", qEn: "What does a plant cell have that an animal cell lacks?", opts: ["Núcleo (Nucleus)", "Citoplasma (Cytoplasm)", "Cloroplasto y pared celular (Chloroplast & cell wall)"], ans: 2 }
-  ];
-
-  var curOrg = "nucleus", currentQ = 0, selOpt = null, speechRate = 1.0, lang = "es", aiActive = true;
-
-  function showScreen(n) {
-    for (var i = 1; i <= 4; i++) {
-      document.getElementById("screen" + i).classList.toggle("active", i === n);
-      document.getElementById("tab" + i).classList.toggle("active", i === n);
-    }
-  }
-
-  function loadPersona(p) {
-    document.getElementById("chk-adhd").checked = (p === "leo");
-    document.getElementById("chk-dyslexia").checked = (p === "leo");
-    document.getElementById("chk-lang").checked = (p === "leo");
-    document.getElementById("chk-dhh").checked = (p === "personaA");
-    document.getElementById("chk-bci").checked = (p === "personaC");
-  }
-
-  function setReadSpeed(s) {
-    document.getElementById("readSpeedLabel").textContent = "Actual: " + s;
-  }
-
-  function toggleAiMode() {
-    aiActive = !aiActive;
-    var btn = document.getElementById("aiModeBtn");
-    btn.textContent = aiActive ? "Estado: Apoyo IA Activo (Clic para Modo Humano / Pausa IA)" : "Estado: MODO LIDERADO POR DOCENTE (IA Pausada)";
-    btn.style.background = aiActive ? "#1d7874" : "#92400e";
-  }
-
-  var pillBox = document.getElementById("vocabPills");
-  Object.keys(organelles).forEach(function(k) {
-    var b = document.createElement("button");
-    b.className = "vocab-pill" + (k === curOrg ? " active" : "");
-    b.textContent = organelles[k].es + " / " + organelles[k].en;
-    b.setAttribute("data-key", k);
-    b.onclick = function() { pickOrg(k); };
-    pillBox.appendChild(b);
-  });
-
-  document.querySelectorAll(".organelle").forEach(function(el) {
-    el.onclick = function() { pickOrg(this.getAttribute("data-key")); };
-  });
-
-  function pickOrg(k) {
-    curOrg = k;
-    var o = organelles[k];
-    document.getElementById("orgTitle").textContent = o.es + " / " + o.en;
-    document.getElementById("orgDesc").innerHTML = "<strong>Español:</strong> " + o.dEs + "<br><strong>English:</strong> " + o.dEn;
-    document.querySelectorAll(".vocab-pill").forEach(function(p) { p.classList.toggle("active", p.getAttribute("data-key") === k); });
-    document.querySelectorAll(".organelle").forEach(function(s) { s.classList.toggle("selected", s.getAttribute("data-key") === k); });
-  }
-
-  function renderQuiz() {
-    var q = questions[currentQ];
-    selOpt = null;
-    var pct = Math.round(((currentQ + 1) / questions.length) * 100);
-    document.getElementById("qProgress").textContent = "Pregunta " + (currentQ + 1) + " de 3 • Progreso: " + pct + "%";
-    document.getElementById("qText").textContent = lang === "es" ? (q.qEs + " (" + q.qEn + ")") : (q.qEn + " (" + q.qEs + ")");
-    var box = document.getElementById("optBox");
-    box.innerHTML = "";
-    q.opts.forEach(function(text, idx) {
-      var btn = document.createElement("button");
-      btn.className = "opt-btn";
-      btn.textContent = text;
-      btn.onclick = function() {
-        selOpt = idx;
-        document.querySelectorAll(".opt-btn").forEach(function(b, i) {
-          b.classList.remove("selected", "correct", "incorrect");
-          if (i === idx) b.classList.add("selected");
-        });
-      };
-      box.appendChild(btn);
-    });
-    document.getElementById("quizFeedback").style.display = "none";
-    document.getElementById("nextBtn").style.display = "none";
-  }
-
-  function checkQuiz() {
-    var fb = document.getElementById("quizFeedback");
-    if (selOpt === null) {
-      fb.style.display = "block"; fb.style.background = "#fef3c7";
-      fb.textContent = "Selecciona una opción o usa el botón de voz.";
-      return;
-    }
-    var btns = document.querySelectorAll(".opt-btn");
-    fb.style.display = "block";
-    if (selOpt === questions[currentQ].ans) {
-      btns[selOpt].classList.add("correct");
-      fb.style.background = "#d1fae5";
-      fb.textContent = "¡Correcto! Excelente trabajo.";
-      if (currentQ < questions.length - 1) document.getElementById("nextBtn").style.display = "inline-block";
-    } else {
-      btns[selOpt].classList.add("incorrect");
-      fb.style.background = "#fee2e2";
-      fb.textContent = "Intenta de nuevo o toca el diagrama para revisar.";
-    }
-  }
-
-  function nextQuiz() { if (currentQ < questions.length - 1) { currentQ++; renderQuiz(); } }
-
-  function voiceSim() {
-    var fb = document.getElementById("quizFeedback");
-    fb.style.display = "block"; fb.style.background = "#e0e7ff";
-    fb.textContent = "Escuchando en español (procesamiento efímero de 10s)... ¡Respuesta oral guardada en tu portafolio!";
-  }
-
-  function speakText(t) {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(t);
-    u.lang = "es-ES"; u.rate = speechRate;
-    window.speechSynthesis.speak(u);
-  }
-
-  function speakCurrentOrg() { speakText(organelles[curOrg].es + ". " + organelles[curOrg].dEs); }
-  function toggleLang() {
-    lang = lang === "es" ? "en" : "es";
-    document.getElementById("langBtn").textContent = lang === "es" ? "Idioma: Español (Bilingüe)" : "Language: English (Bilingual)";
-    renderQuiz();
-  }
-  function toggleFont() {
-    document.body.classList.toggle("large-text");
-    document.getElementById("fontBtn").textContent = document.body.classList.contains("large-text") ? "Aa Texto: Grande" : "Aa Texto: Normal";
-  }
-  function cycleSpeed() {
-    speechRate = speechRate === 1.0 ? 0.75 : (speechRate === 0.75 ? 1.25 : 1.0);
-    document.getElementById("speedBtn").textContent = "Audio: " + speechRate + "x";
-  }
-  function openModal(id) { document.getElementById(id).style.display = "flex"; }
-  function closeModal(id) { document.getElementById(id).style.display = "none"; }
-
-  var sec = 10;
-  setInterval(function() { sec = sec > 1 ? sec - 1 : 10; document.getElementById("ephemCount").textContent = sec; }, 1000);
-
-  pickOrg("nucleus");
-  renderQuiz();
-</script>
-</body>
-</html>
+    {
+      qEn: "What is a cell?",
+      qEs: "¿Qué es una célula?",
+      opts: [
+        "The basic unit of life (La unidad básica de la vida)",
+        "A type of food
