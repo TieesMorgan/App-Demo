@@ -491,4 +491,189 @@
       qEs: "¿Qué es una célula?",
       opts: [
         "The basic unit of life (La unidad básica de la vida)",
-        "A type of food
+        "A type of food (Un tipo de alimento)",
+        "An organ of the body (Un órgano del cuerpo)"
+      ],
+      ans: 0
+    },
+    {
+      qEn: "Which part produces energy for the cell?",
+      qEs: "¿Qué parte produce energía para la célula?",
+      opts: [
+        "Cell wall (Pared celular)",
+        "Mitochondria (Mitocondrias)",
+        "Vacuole (Vacuola)"
+      ],
+      ans: 1
+    },
+    {
+      qEn: "Which structures does a plant cell have that an animal cell lacks?",
+      qEs: "¿Qué estructuras tiene la célula vegetal que NO tiene la animal?",
+      opts: [
+        "Nucleus (Núcleo)",
+        "Cytoplasm (Citoplasma)",
+        "Chloroplast and cell wall (Cloroplasto y pared celular)"
+      ],
+      ans: 2
+    }
+  ];
+
+  var curOrg = "nucleus", currentQ = 0, selOpt = null, speechRate = 1.0, bilingualLeo = true, aiActive = true;
+
+  function showScreen(n) {
+    for (var i = 1; i <= 4; i++) {
+      document.getElementById("screen" + i).classList.toggle("active", i === n);
+      document.getElementById("tab" + i).classList.toggle("active", i === n);
+    }
+  }
+
+  function loadPersona(p) {
+    document.getElementById("chk-adhd").checked = (p === "leo");
+    document.getElementById("chk-dyslexia").checked = (p === "leo");
+    document.getElementById("chk-lang").checked = (p === "leo");
+    document.getElementById("chk-dhh").checked = (p === "personaA");
+    document.getElementById("chk-bci").checked = (p === "personaC");
+  }
+
+  function setReadSpeed(s) {
+    document.getElementById("readSpeedLabel").textContent = "Current: " + s;
+  }
+
+  function toggleAiMode() {
+    aiActive = !aiActive;
+    var btn = document.getElementById("aiModeBtn");
+    btn.textContent = aiActive
+      ? "Status: AI Support Active (Click for Human-Led Mode / AI Pause)"
+      : "Status: HUMAN-LED MODE ACTIVE (AI Support Paused)";
+    btn.style.background = aiActive ? "#1d7874" : "#92400e";
+  }
+
+  var pillBox = document.getElementById("vocabPills");
+  Object.keys(organelles).forEach(function(k) {
+    var b = document.createElement("button");
+    b.className = "vocab-pill" + (k === curOrg ? " active" : "");
+    b.textContent = organelles[k].en + " / " + organelles[k].es;
+    b.setAttribute("data-key", k);
+    b.onclick = function() { pickOrg(k); };
+    pillBox.appendChild(b);
+  });
+
+  document.querySelectorAll(".organelle").forEach(function(el) {
+    el.onclick = function() { pickOrg(this.getAttribute("data-key")); };
+  });
+
+  function pickOrg(k) {
+    curOrg = k;
+    var o = organelles[k];
+    document.getElementById("orgTitle").textContent = bilingualLeo ? (o.en + " / " + o.es) : o.en;
+    document.getElementById("orgDesc").innerHTML = bilingualLeo
+      ? ("<strong>English:</strong> " + o.dEn + "<br><strong>Español:</strong> " + o.dEs)
+      : ("<strong>English:</strong> " + o.dEn);
+    document.querySelectorAll(".vocab-pill").forEach(function(p) { p.classList.toggle("active", p.getAttribute("data-key") === k); });
+    document.querySelectorAll(".organelle").forEach(function(s) { s.classList.toggle("selected", s.getAttribute("data-key") === k); });
+  }
+
+  function renderQuiz() {
+    var q = questions[currentQ];
+    selOpt = null;
+    var pct = Math.round(((currentQ + 1) / questions.length) * 100);
+    document.getElementById("qProgress").textContent = "Question " + (currentQ + 1) + " of 3 • Progress: " + pct + "%";
+    document.getElementById("qText").textContent = bilingualLeo ? (q.qEn + " (" + q.qEs + ")") : q.qEn;
+    var box = document.getElementById("optBox");
+    box.innerHTML = "";
+    q.opts.forEach(function(text, idx) {
+      var btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.textContent = text;
+      btn.onclick = function() {
+        selOpt = idx;
+        document.querySelectorAll(".opt-btn").forEach(function(b, i) {
+          b.classList.remove("selected", "correct", "incorrect");
+          if (i === idx) b.classList.add("selected");
+        });
+      };
+      box.appendChild(btn);
+    });
+    document.getElementById("quizFeedback").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+  }
+
+  function checkQuiz() {
+    var fb = document.getElementById("quizFeedback");
+    if (selOpt === null) {
+      fb.style.display = "block"; fb.style.background = "#fef3c7";
+      fb.textContent = "Please select an option or use the Spanish voice button.";
+      return;
+    }
+    var btns = document.querySelectorAll(".opt-btn");
+    fb.style.display = "block";
+    if (selOpt === questions[currentQ].ans) {
+      btns[selOpt].classList.add("correct");
+      fb.style.background = "#d1fae5";
+      fb.textContent = "Correct! (¡Excelente trabajo!)";
+      if (currentQ < questions.length - 1) document.getElementById("nextBtn").style.display = "inline-block";
+    } else {
+      btns[selOpt].classList.add("incorrect");
+      fb.style.background = "#fee2e2";
+      fb.textContent = "Not quite—tap the cell diagram on the left to review and try again.";
+    }
+  }
+
+  function nextQuiz() { if (currentQ < questions.length - 1) { currentQ++; renderQuiz(); } }
+
+  function voiceSim() {
+    var fb = document.getElementById("quizFeedback");
+    fb.style.display = "block"; fb.style.background = "#e0e7ff";
+    fb.textContent = "Listening in Spanish (10s ephemeral on-device buffer)... Oral response saved to Leo's portfolio!";
+  }
+
+  function speakText(t, langCode) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = langCode || "en-US";
+    u.rate = speechRate;
+    window.speechSynthesis.speak(u);
+  }
+
+  function speakGuiding() {
+    speakText("A cell is the basic unit of life. All living things are made up of cells.", "en-US");
+  }
+
+  function speakCurrentOrg() {
+    var o = organelles[curOrg];
+    speakText(o.en + ". " + o.dEn, "en-US");
+  }
+
+  function speakCurrentQ() {
+    speakText(questions[currentQ].qEn, "en-US");
+  }
+
+  function toggleLang() {
+    bilingualLeo = !bilingualLeo;
+    document.getElementById("langBtn").textContent = bilingualLeo ? "Mode: English + Bilingual Leo" : "Mode: English Only";
+    pickOrg(curOrg);
+    renderQuiz();
+  }
+
+  function toggleFont() {
+    document.body.classList.toggle("large-text");
+    document.getElementById("fontBtn").textContent = document.body.classList.contains("large-text") ? "Aa Text Size: Large" : "Aa Text Size: Normal";
+  }
+
+  function cycleSpeed() {
+    speechRate = speechRate === 1.0 ? 0.75 : (speechRate === 0.75 ? 1.25 : 1.0);
+    document.getElementById("speedBtn").textContent = "Audio Speed: " + speechRate + "x";
+  }
+
+  function openModal(id) { document.getElementById(id).style.display = "flex"; }
+  function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+  var sec = 10;
+  setInterval(function() { sec = sec > 1 ? sec - 1 : 10; document.getElementById("ephemCount").textContent = sec; }, 1000);
+
+  pickOrg("nucleus");
+  renderQuiz();
+</script>
+</body>
+</html>
