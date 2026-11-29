@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inclusive Learning Companion (ILC) – 2050 Interactive Studio Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 16px;
+      line-height: 1.5;
+      padding: 16px;
+    }
+    body.large-text { font-size: 19px; line-height: 1.75; letter-spacing: 0.4px; }
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #111827;
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.22);
+    }
+    .screen-surface {
+      background: #f8fafc;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    /* Governance Top Ribbon */
+    .gov-ribbon {
+      background: #1a2b49;
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .flex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill {
+      background: #2b4c7e;
+      color: #fff;
+      border: 1px solid #93c5fd;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .pill:hover { background: #1d7874; }
+    .ephemeral-pill {
+      background: #065f46;
+      border: 1px solid #34d399;
+      color: #ecfdf5;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+    .lundy-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    /* Screen Navigation Tabs */
+    .nav-tabs {
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .tab-btn {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .tab-btn.active {
+      background: #1d7874;
+      color: #ffffff;
+      border-color: #1d7874;
+    }
+    .sprint-badge {
+      background: #e6f4f1;
+      border: 1px solid #5eead4;
+      color: #1a2b49;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    /* Screen Sections */
+    .view-panel { display: none; padding: 18px; }
+    .view-panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 18px; color: #1a2b49; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; color: #2b4c7e; margin: 10px 0 6px 0; }
+    .banner-note {
+      background: #eff6ff;
+      border-left: 4px solid #2b4c7e;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    /* Onboarding Controls */
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      background: #f8fafc;
+      font-size: 14px;
+    }
+    .toggle-item input { accent-color: #1d7874; width: 16px; height: 16px; }
+    .btn-primary {
+      background: #1d7874;
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1a2b49;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    /* Screen 3 Cell Explorer */
+    .cell-stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-around;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .organelle { cursor: pointer; }
+    .organelle:hover { opacity: 0.85; }
+    .organelle.selected { stroke: #f59e0b !important; stroke-width: 4px !important; }
+    .vocab-pill {
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      color: #1a2b49;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .vocab-pill.active { background: #1a2b49; color: #fff; }
+    .info-box {
+      background: #e6f4f1;
+      border: 1px solid #5eead4;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .opt-btn.selected { border-color: #1a2b49; background: #e0e7ff; font-weight: bold; }
+    .opt-btn.correct { border-color: #10b981; background: #d1fae5; }
+    .opt-btn.incorrect { border-color: #ef4444; background: #fee2e2; }
+    /* Footer */
+    .footer-bar {
+      background: #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 99;
+    }
+    .modal-box {
+      background: #fff;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .modal-box textarea, .modal-box select {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="screen-surface">
+
+    <!-- Persistent 2050 Governance & Accessibility Ribbon -->
+    <div class="gov-ribbon">
+      <div class="flex-row">
+        <button class="pill" id="langBtn" onclick="toggleLang()">Idioma: Español (Bilingüe)</button>
+        <button class="pill" id="fontBtn" onclick="toggleFont()">Aa Texto: Normal</button>
+        <button class="pill" id="speedBtn" onclick="cycleSpeed()">Audio: 1.0x</button>
+      </div>
+      <div class="flex-row">
+        <span class="ephemeral-pill">Memoria Efímera: <span id="ephemCount">10</span>s • Sin Grabación</span>
+        <button class="lundy-pill" onclick="openModal('lundyModal')">Ticket Lundy</button>
+      </div>
+    </div>
+
+    <!-- 4-Screen Prototype Switcher -->
+    <div class="nav-tabs">
+      <div class="flex-row">
+        <button class="tab-btn active" id="tab1" onclick="showScreen(1)">1. Perfil Autónomo</button>
+        <button class="tab-btn" id="tab2" onclick="showScreen(2)">2. Pantalla Estudio 2050</button>
+        <button class="tab-btn" id="tab3" onclick="showScreen(3)">3. Sprint de Leo (Células)</button>
+        <button class="tab-btn" id="tab4" onclick="showScreen(4)">4. Pausa 20:00 y Portafolio</button>
+      </div>
+      <div class="sprint-badge">Sprint Teórico: 08:30 / 20:00</div>
+    </div>
+
+    <!-- SCREEN 1: Autonomous Student Onboarding -->
+    <div class="view-panel active" id="screen1">
+      <div class="banner-note">
+        <strong>Pantalla 1 – Perfil Dinámico de Apoyo (Sin Etiquetas Diagnósticas):</strong> Los ajustes elegidos permanecen guardados localmente bajo el control del estudiante, mientras los sensores en vivo se borran cada 10 segundos.
+      </div>
+      <div class="flex-row" style="margin-bottom:14px;">
+        <strong>Cargar Perfil de Ejemplo:</strong>
+        <button class="btn-primary" onclick="loadPersona('leo')">Leo (15 • Español + TDAH + Dislexia)</button>
+        <button class="btn-secondary" onclick="loadPersona('personaA')">Persona A (15 • Estudiante Sorda / Señas)</button>
+        <button class="btn-secondary" onclick="loadPersona('personaC')">Persona C (16 • Navegación BCI)</button>
+      </div>
+      <div class="grid-2
